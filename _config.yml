@@ -13,7 +13,7 @@ title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
 name                     : Ronan Alo
 description              : Ronan Alo - Projects and CV 
-baseurl                  : "/fa25-portfolio-RonanA67"
+baseurl: "/engineering-portfolio"
 
 
 # Theme and Style
