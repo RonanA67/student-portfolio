@@ -1,10 +1,65 @@
 ---
-# this ensures Jekyll reads the file to be transformed into CSS later
-# only Main files contain this front matter, not partials.
---- 
+---
 
-$color_scheme: '{{ site.color_scheme }}';
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Merriweather:wght@400;700&display=swap');
-@import "custom";
+:root {
+  --ink: #17212b;
+  --muted: #5b6875;
+  --paper: #f7f9fc;
+  --surface: #ffffff;
+  --line: #dce4ec;
+  --accent: #176b87;
+  --accent-dark: #0d4b61;
+  --accent-soft: #e6f3f7;
+  --shadow: 0 18px 45px rgba(23, 33, 43, 0.1);
+}
 
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 1.02rem; line-height: 1.7; }
+h1, h2, h3, h4, h5, h6, .navbar-brand { color: var(--ink); font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.035em; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { color: var(--accent-dark); }
+
+header { background: var(--surface); border-bottom: 1px solid var(--line); margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+.navbar { padding: 1rem 0; }
+.navbar-brand { color: var(--ink) !important; font-size: 1.1rem; }
+.navbar-nav { gap: 0.35rem; }
+.nav-link { color: var(--muted) !important; font-weight: 600; padding: 0.45rem 0.8rem !important; border-radius: 999px; }
+.nav-link:hover, .nav-link.active { background: var(--accent-soft); color: var(--accent-dark) !important; }
+.navbar-toggler { border-color: var(--line); }
+.navbar-toggler-icon { filter: invert(20%); }
+main.container { max-width: 760px; padding-bottom: 4rem; }
+main.container-wide { max-width: 1120px; }
+
+.home-intro { padding: clamp(1rem, 5vw, 3rem) 0 4rem; text-align: center; }
+.home-photo { display: block; width: min(170px, 42vw); height: min(205px, 51vw); object-fit: cover; margin: 0 auto 1.75rem; border: 5px solid var(--surface); border-radius: 1.5rem; box-shadow: var(--shadow); }
+.home-intro h1 { font-size: clamp(2.35rem, 7vw, 4.6rem); line-height: 1.05; margin: 0 0 1rem; }
+.home-intro p { max-width: 38ch; margin: 0 auto 1.75rem; color: var(--muted); font-size: 1.12rem; }
+.home-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.75rem 1.25rem; }
+.home-links a { font-weight: 700; }
+.home-links .home-primary { padding: 0.7rem 1.15rem; border-radius: 0.7rem; background: var(--accent); color: #fff; text-decoration: none; box-shadow: 0 8px 18px rgba(23, 107, 135, 0.22); }
+.home-links .home-primary:hover { background: var(--accent-dark); color: #fff; }
+
+.project-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 1.25rem; padding: 0; margin: 2rem 0; }
+.gallery-item { min-width: 0; transition: transform 180ms ease; }
+.gallery-item:hover { transform: translateY(-5px); }
+.gallery-item a { display: block; height: 100%; padding: 0.7rem; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; text-decoration: none; box-shadow: 0 8px 24px rgba(23, 33, 43, 0.05); }
+.gallery-item a:hover { border-color: #a8cbd5; box-shadow: var(--shadow); }
+.gallery-item img, .gallery-icon { width: 100%; aspect-ratio: 4 / 3; display: grid; place-items: center; object-fit: cover; border-radius: 0.65rem; }
+.gallery-icon { background: var(--accent-soft); color: var(--accent); font-size: 3rem; }
+.gallery-item p { margin: 0.85rem 0 0.25rem; padding: 0 0.25rem; color: var(--ink); font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+
+.project-image { display: block; width: min(100%, 440px); max-height: 320px; object-fit: cover; margin: 0 0 2rem; border-radius: 1rem; box-shadow: var(--shadow); }
+.back-arrow { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.5rem; font-weight: 700; text-decoration: none; }
+.inline-image { max-width: 350px; margin: 0 25px 15px; border-radius: 0.75rem; }
+.inline-image-l { float: left; margin-left: 0; }
+.inline-image-r { float: right; margin-right: 0; }
+.footer { padding: 1.5rem 0; background: var(--ink); color: #dce4ec; }
+
+@media (max-width: 576px) {
+  header { margin-bottom: 2rem; }
+  .project-gallery { grid-template-columns: 1fr; }
+  .inline-image, .inline-image-l, .inline-image-r { float: none; display: block; max-width: 100%; margin: 1rem 0; }
+}
