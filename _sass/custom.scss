@@ -205,11 +205,67 @@ footer {
   max-width: 1120px;
 }
 
+.home-intro {
+  padding: clamp(1.5rem, 5vw, 4rem) 0 4rem;
+  text-align: center;
+}
+
 .home-photo {
-  width: 150px;
+  display: block;
+  width: clamp(10rem, 23vw, 13rem);
   max-width: 100%;
-  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin: 0 auto 1.75rem;
+  border: 4px solid #fff;
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 28px rgba($text-color, 0.14);
+}
+
+.home-intro h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  margin-bottom: 0.75rem;
+}
+
+.home-intro p {
+  max-width: 38ch;
+  margin: 0 auto 1.5rem;
+}
+
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.home-links a {
+  color: $text-color;
+  font-weight: 700;
+}
+
+.home-links .home-primary {
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.5rem;
+  background: $text-color;
+  color: $background-color;
+  text-decoration: none;
+}
+
+.home-links .home-primary:hover {
+  text-decoration: underline;
+}
+
+.gallery-item .gallery-icon {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
   border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background: $primary-color;
+  color: #fff;
+  font-size: 3rem;
 }
 
 
