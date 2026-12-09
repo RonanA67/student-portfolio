@@ -6,7 +6,7 @@ technologies: [Mechanical teardown, Fluid mechanics, Navier–Stokes equations]
 icon: bi-wind
 ---
 
-[Dissection video](https://www.youtube.com/watch?v=LK-YPSLuMo4)
+[Dissection video](https://youtu.be/yjg3w1VkN18)
 [Teardown video](https://www.youtube.com/watch?v=hdMkPCQ-9YI)
 
 
