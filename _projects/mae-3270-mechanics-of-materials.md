@@ -14,13 +14,15 @@ icon: bi-wrench-adjustable
 
 I used a series of Ansys apps to design a beam torque wrench that met given requirements. I first analyzed a given base design (without the indicator half) with hand calculations put into a MATLAB GUI I created. I then analyzed the base design in Ansys, to see where the stress concentrations would occur and to look at a more accurate deformation model. I then modeled my own beam torque wrench in Fusion 360 and worked off the setup for the FEA of the base design to quickly analyze my design.
 
+{% include torque-wrench-figure.html file="01-ansys-workflow.png" width=547 height=272 alt="Baseline and improved ANSYS Static Structural systems linked through Engineering Data." %}
+
 I chose a circular handle and iterated through different materials and dimensions in my GUI to arrive at a 25” long rod of AISI 4140. The material and design meet all the given requirements given here:
 
 - Rated torque of 600 in-lbf.
 - Load-point deflection of at least 1 in at the rated torque.
 - Strength safety factor of at least 2.0.
 - Crack growth safety factor of at least 2.0 for a 0.04 in crack.
-- Fatigue safety factor of at least 1.5 for 100,000 cycles of fully reversed loading at ±600 in-lbf (*R* = −1).
+- Fatigue safety factor of at least 1.5 for 100,000 cycles of fully reversed loading at ±600 in-lbf (<math><mi>R</mi><mo>=</mo><mo>−</mo><mn>1</mn></math>).
 - Consideration of material cost, weight, machinability, recyclability, and corrosion resistance.
 
 ## Baseline design analysis {#baseline}
@@ -30,17 +32,17 @@ I chose a circular handle and iterated through different materials and dimension
 I treated the handle as a uniform Euler–Bernoulli cantilever with a lateral point load and an ideal clamp at the drive. The model assumes a constant cross section, a homogeneous and isotropic material, linear elasticity, and small deflections. It resolves nominal bending of the handle. Local stress concentrations, drive compliance, and the full three-dimensional geometry are captured separately by the FEM. I recorded Poisson’s ratio for the 3D model since the beam equations use Young’s modulus alone.
 
 - Baseline material: M42 steel.
-- Moment arm *L*: 16 in.
-- Rectangular handle: 0.45 in bending depth *h* and 0.50 in thickness *b*.
-- Rated torque *T*: 600 in-lbf.
-- Young’s modulus *E*: 32 Mpsi.
-- Poisson’s ratio *ν*: 0.29.
-- Reference strength *S*<sub>ref</sub>: 370 ksi.
-- Fracture toughness *K*<sub>IC</sub>: 15 ksi√in.
-- Fatigue strength *S*<sub>f</sub>: 150 ksi at 100,000 cycles and *R* = −1.
-- Crack depth *a*: 0.04 in with an approximate edge-crack factor *Y* of 1.12.
-- Density *ρ*: 0.29 lb/in³.
-- Material price *p*: $6.00/lb.
+- Moment arm <math><mi>L</mi></math>: 16 in.
+- Rectangular handle: 0.45 in bending depth <math><mi>h</mi></math> and 0.50 in thickness <math><mi>b</mi></math>.
+- Rated torque <math><mi>T</mi></math>: 600 in-lbf.
+- Young’s modulus <math><mi>E</mi></math>: 32 Mpsi.
+- Poisson’s ratio <math><mi>ν</mi></math>: 0.29.
+- Reference strength <math><msub><mi>S</mi><mtext>ref</mtext></msub></math>: 370 ksi.
+- Fracture toughness <math><msub><mi>K</mi><mtext>IC</mtext></msub></math>: 15 ksi√in.
+- Fatigue strength <math><msub><mi>S</mi><mi>f</mi></msub></math>: 150 ksi at 100,000 cycles and <math><mi>R</mi><mo>=</mo><mo>−</mo><mn>1</mn></math>.
+- Crack depth <math><mi>a</mi></math>: 0.04 in with an approximate edge-crack factor <math><mi>Y</mi></math> of 1.12.
+- Density <math><mi>ρ</mi></math>: 0.29 lb/in³.
+- Material price <math><mi>p</mi></math>: $6.00/lb.
 
 These are the equations I used:
 
@@ -79,138 +81,70 @@ These are the equations I used:
   <math display="block"><mi>C</mi><mo>=</mo><mn>1.044</mn><mo>×</mo><mn>6.00</mn><mo>≈</mo><mtext>$</mtext><mn>6.26</mn></math>
 </div>
 
-{% include torque-wrench-figure.html file="02-baseline-matlab.png" width=1920 height=1009 title="Baseline MATLAB calculations" caption_only=true alt="MATLAB application showing the baseline inputs, deflected beam, and two failed requirements." caption="I used these equations in the backend of this GUI, which shows the same results." %}
+I used these equations in the backend of this GUI, which shows the same results.
+
+{% include torque-wrench-figure.html file="02-baseline-matlab.png" width=1920 height=1009 alt="MATLAB GUI showing the baseline inputs, deflected beam, and two failed requirements." %}
 
 ### Baseline finite element model
 
-I used the supplied geometry in ANSYS Static Structural with a lateral 37.5 lbf load at the 16 in load point. The 3D model represents the drive restraint over its upper 0.4 in. ANSYS returned 0.4659 in of total deformation at the load point and a maximum tensile X-axis normal stress of 50,752 psi at the drive-to-handle junction. The minimum in that contour was −53,245 psi in compression.
+{% include torque-wrench-figure.html file="03-baseline-deformation.png" width=1593 height=447 alt="Baseline ANSYS total deformation of 0.4659 in at the free end." %}
 
-{% include torque-wrench-figure.html file="03-baseline-deformation.png" width=1593 height=447 title="Baseline total deformation" alt="ANSYS deformation contour with a maximum marker at the free end." caption="The loaded end reaches 0.4659 in of total deformation." %}
-
-{% include torque-wrench-figure.html file="04-baseline-normal-stress.png" width=1600 height=490 title="Baseline normal stress at the drive" alt="ANSYS X-axis normal stress contour zoomed in on the junction of the square drive and the rectangular handle." caption="The tensile peak of 50,752 psi appears at the drive-to-handle junction." %}
+{% include torque-wrench-figure.html file="04-baseline-normal-stress.png" width=1600 height=490 alt="Baseline ANSYS X-axis normal stress contour showing 50,752 psi near the drive." %}
 
 ## Analytical and FEM comparison {#comparison}
 
-<table class="tw-table">
-  <caption>Baseline results at 600 in-lbf. Percentage increases use the displayed analytical values as the reference.</caption>
-  <thead><tr><th scope="col">Metric</th><th scope="col">Analytical</th><th scope="col">FEM</th><th scope="col">Increase</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Maximum tensile normal stress</th><td>35,560 psi</td><td>50,752 psi</td><td>+42.7%</td></tr>
-    <tr><th scope="row">Load-point deflection</th><td>0.421 in</td><td>0.4659 in</td><td>+10.7%</td></tr>
-  </tbody>
-</table>
+The maximum normal stress calculated by the FEM was 50,752 psi, and by my hand calculations it was 35,560 psi. The FEM likely predicted higher because it could more accurately calculate the stress concentration where the two extrusions meet.
 
-Stress. The maximum normal stress calculated by the FEM was 50,752 psi, and by my hand calculations it was 35,560 psi. The FEM likely predicted higher because it could more accurately calculate the stress concentration where the two extrusions meet.
-
-The abrupt change in geometry at the square drive and rectangular handle is a plausible source of stress concentration beyond the nominal beam stress. The comparison uses the reported global X-axis tensile stress. The baseline X-direction deformation reaches 0.46581 in, nearly the full deformation magnitude. That suggests X is close to the loading direction, so I would verify the stress component along the handle axis before interpreting the full 42.7% gap as a longitudinal stress increase.
-
-Deflection. The displacement at the end of the wrench calculated by the FEM was 0.4659 inches, and by the hand calculations it was 0.421 inches. The FEM was likely higher because it included the torsion on the section of the drive not clamped. This would allow the end of the wrench to displace slightly more.
-
-The beam model uses an ideal clamp at the handle root. In the 3D model, deformation of the drive below the clamp could also contribute to the larger displacement at the end of the handle.
+The displacement at the end of the wrench calculated by the FEM was 0.4659 inches, and by the hand calculations it was 0.421 inches. The FEM was likely higher because it included the torsion on the section of the drive not clamped. This would allow the end of the wrench to displace slightly more.
 
 ## Improved design and justification {#improved-design}
 
 ### CAD geometry and design iteration
 
-I modeled a 25 in moment arm and a 0.50 in diameter solid circular handle. The handle extends 0.625 in behind the drive centerline, and the drive protrudes 0.50 in above the crown of the handle.
+{% include torque-wrench-figure.html file="05-improved-cad-drawing.png" width=941 height=402 alt="Orthographic and isometric views of the round handle and square drive with dimension callouts." %}
 
-{% include torque-wrench-figure.html file="05-improved-cad-drawing.png" width=941 height=402 title="Fusion 360 drawing" alt="Orthographic and isometric views showing the round handle, square drive, and R0.05 drive-corner callout." caption="The drawing calls out the 0.50 in handle diameter, nominal 3/8 in square drive (displayed as 0.38 in), and 0.05 in drive-corner radius. The Fusion STEP model gives a 25 in moment arm, 25.625 in overall length, and 1.00 in overall height." %}
-
-I built the MATLAB GUI to iterate on material properties, moment arm, and cross-section dimensions while checking all four requirements together. The deflected shape and pass/fail indicators updated with the inputs, which let me see how a change that improved one requirement affected the others.
-
-I chose a solid circular handle because it was more practical to grip and removed the rectangular handle’s longitudinal sharp corners. A circle also has the same bending stiffness about every centroidal transverse axis. The round profile gives me a starting point for a smoother transition with a dedicated drive-to-handle fillet. The 0.05 in radius in this model rounds the drive corners, and the FEM still shows a stress concentration at the junction.
-
-<dl class="tw-equations">
-  <div>
-    <dt>Solid circular section</dt>
-    <dd>
-      <math><mi>A</mi><mo>=</mo><mfrac><mrow><mi>π</mi><msup><mi>d</mi><mn>2</mn></msup></mrow><mn>4</mn></mfrac></math>
-      <math><mi>I</mi><mo>=</mo><mfrac><mrow><mi>π</mi><msup><mi>d</mi><mn>4</mn></msup></mrow><mn>64</mn></mfrac></math>
-      <math><mi>c</mi><mo>=</mo><mfrac><mi>d</mi><mn>2</mn></mfrac></math>
-    </dd>
-  </div>
-</dl>
-
-At fixed torque, increasing the moment arm lowers the required force (*F* ∝ 1/*L*) and increases deflection (*δ* ∝ *L*²). With the same cross section, the peak moment still equals the applied torque, so the nominal maximum stress is independent of length. A larger diameter reduces bending stress (∝ 1/*d*³) but reduces deflection faster (∝ 1/*d*⁴) because the second moment of area grows with the fourth power of diameter. Increasing either dimension uses more material and affects weight and handling. Increasing fracture toughness improves the crack growth margin at the same stress and crack depth.
+I chose a cylindrical cross section as it reduced sharp corners at the intersection of the drive and rod. This is also more practical to hold. I chose this material because the properties seemed to be in the range of what I needed, granted that the length of the lever arm was variable.
 
 ### Material selection
 
-I selected AISI 4140 low-alloy steel, oil quenched and tempered at 205 °C. Its stiffness, yield strength, fracture toughness, fatigue strength, and raw material price made it a suitable candidate with the geometry I iterated in MATLAB.
+<div class="tw-material-images">
+  {% include torque-wrench-figure.html file="06a-granta-material-title.png" width=587 height=37 alt="Low alloy steel, AISI 4140, oil quenched and tempered at 205 °C." %}
+  {% include torque-wrench-figure.html file="06b-granta-youngs-modulus.png" width=847 height=26 alt="Young’s modulus 30.2–31.3 Mpsi." %}
+  {% include torque-wrench-figure.html file="06c-granta-yield-strength.png" width=836 height=25 alt="Yield strength 214–263 ksi." %}
+  {% include torque-wrench-figure.html file="06d-granta-poissons-ratio.png" width=820 height=25 alt="Poisson’s ratio 0.285–0.295." %}
+  {% include torque-wrench-figure.html file="06e-granta-fracture-toughness.png" width=842 height=25 alt="Fracture toughness 21.8–43.7 ksi√in." %}
+  {% include torque-wrench-figure.html file="06f-granta-density.png" width=872 height=41 alt="Density 0.282–0.285 lb/in³." %}
+</div>
 
-<table class="tw-table">
-  <caption>Granta property ranges and the separate values I entered in the MATLAB GUI.</caption>
-  <thead><tr><th scope="col">Property</th><th scope="col">Granta data</th><th scope="col">Selected input</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Young’s modulus</th><td>30.2–31.3 Mpsi</td><td>31 Mpsi</td></tr>
-    <tr><th scope="row">Yield strength</th><td>214–263 ksi</td><td>250 ksi</td></tr>
-    <tr><th scope="row">Poisson’s ratio</th><td>0.285–0.295</td><td>0.29</td></tr>
-    <tr><th scope="row">Fracture toughness</th><td>21.8–43.7 ksi√in</td><td>40 ksi√in</td></tr>
-    <tr><th scope="row">Fatigue strength at 100,000 cycles, <i>R</i> = −1</th><td>Approx. 105–150 ksi from the graph</td><td>125 ksi</td></tr>
-    <tr><th scope="row">Density</th><td>0.282–0.285 lb/in³</td><td>0.282 lb/in³</td></tr>
-    <tr><th scope="row">Material price</th><td>—</td><td>$0.744/lb</td></tr>
-  </tbody>
-</table>
+{% include torque-wrench-figure.html file="07-granta-fatigue-curve.png" width=873 height=502 alt="Granta fatigue strength in ksi versus cycles at a stress ratio of minus one." %}
 
-On the Granta fatigue curve, I used the value for 10⁵ cycles. At that life and *R* = −1, I selected 125 ksi within the plotted band for the nominal calculation.
-
-The selected fracture toughness of 40 ksi√in is near the upper end of the listed range. The improved beam calculation requires about 38.8 ksi√in to reach a crack growth safety factor of 2, so passing that check depends on obtaining stock with the assumed toughness.
-
-{% include torque-wrench-figure.html file="07-granta-fatigue-curve.png" width=873 height=502 title="Granta fatigue strength curve" alt="Shaded fatigue strength range versus number of cycles at stress ratio minus one." caption="At 100,000 cycles the graph spans about 105–150 ksi. I used 125 ksi for the beam calculation and about 105 ksi for the conservative FEM-based fatigue estimate." narrow=true %}
+I used the value for <math><msup><mn>10</mn><mn>5</mn></msup></math> cycles.
 
 ### Analytical verification
 
-Using the selected inputs, my improved design meets all four analytical requirements. A 24 lbf load produces the rated torque and gives a maximum nominal normal stress of 48.89 ksi. The handle alone weighs 1.384 lb, with an estimated $1.03 raw material cost.
-
-<table class="tw-table">
-  <caption>Analytical requirements verification at 600 in-lbf. SF means safety factor.</caption>
-  <thead><tr><th scope="col">Criterion</th><th scope="col">Minimum</th><th scope="col">M42 baseline</th><th scope="col">4140 design</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Load-point deflection</th><td>1.000 in</td><td>0.421 in <span class="tw-fail">Fail</span></td><td>1.314 in <span class="tw-pass">Pass</span></td></tr>
-    <tr><th scope="row">Strength SF</th><td>2.0</td><td>10.406 <span class="tw-pass">Pass</span></td><td>5.113 <span class="tw-pass">Pass</span></td></tr>
-    <tr><th scope="row">Crack growth SF</th><td>2.0</td><td>1.063 <span class="tw-fail">Fail</span></td><td>2.061 <span class="tw-pass">Pass</span></td></tr>
-    <tr><th scope="row">Fatigue SF</th><td>1.5</td><td>4.219 <span class="tw-pass">Pass</span></td><td>2.557 <span class="tw-pass">Pass</span></td></tr>
-  </tbody>
-</table>
-
-{% include torque-wrench-figure.html file="12-improved-matlab.png" width=1917 height=1020 title="Improved-design MATLAB calculations" alt="MATLAB GUI showing AISI 4140, a 25 in moment arm, a 0.50 in circular handle and four passing criteria." caption="The improved design clears all four nominal checks, with crack growth giving the smallest margin above its threshold." %}
+{% include torque-wrench-figure.html file="12-improved-matlab.png" width=1917 height=1020 alt="MATLAB GUI showing the improved AISI 4140 design inputs and four passing analytical checks." %}
 
 ### FEM setup
 
+{% include torque-wrench-figure.html file="08-improved-boundary-conditions.png" width=1578 height=512 alt="ANSYS setup showing the 24 lbf end load and the restrained drive faces." %}
+
 The boundary condition is that the displacement of the top 0.4 inches of each side of the drive is zero to simulate a bolt.
-
-I exported the Fusion 360 model as a STEP file, prepared the geometry in ANSYS Discovery, and ran a Static Structural analysis in ANSYS Mechanical. I split the four drive faces so I could set all three displacement components to zero over the engaged region. I applied a lateral 24 lbf force at the end of the handle, giving 600 in-lbf over the 25 in moment arm.
-
-I set a 0.25 in global element size and a 0.06 in local element size at the drive. I used a patch-conforming tetrahedral mesh after MultiZone had difficulty meshing the improved geometry.
-
-{% include torque-wrench-figure.html file="08-improved-boundary-conditions.png" width=1578 height=512 title="Improved FEM loads and constraints" alt="ANSYS model with the restrained zone highlighted at the drive and a red 24 lbf force arrow at the free end." caption="The yellow faces mark the zero-displacement region. The red arrow shows the lateral load at the end of the handle." %}
 
 ### FEM results
 
-{% include torque-wrench-figure.html file="09-improved-normal-stress.png" width=1576 height=453 title="Improved wrench normal stress contour" alt="Overall ANSYS X-axis normal stress plot showing a tensile maximum of 59,610 psi." caption="The full-length contour shows the longitudinal normal stress distribution. The tabulated limits are +59,610 and −64,358 psi." %}
+{% include torque-wrench-figure.html file="09-improved-normal-stress.png" width=1576 height=453 alt="Improved wrench ANSYS X-axis normal stress plot showing a tensile maximum of 59,610 psi." %}
 
-{% include torque-wrench-figure.html file="10-improved-stress-concentration.png" width=1571 height=520 title="Stress concentration near the drive" alt="Close-up of the tetrahedral mesh with adjacent tensile and compressive stress regions at the square drive and round handle junction." caption="The close-up shows the local stress concentration where the drive intersects the circular handle." %}
+{% include torque-wrench-figure.html file="10-improved-stress-concentration.png" width=1571 height=520 alt="Close-up of the improved wrench stress concentration at the junction of the square drive and round handle." %}
 
 Max stress was at the side perpendicular to the drive and at the corner where the drive meets the rod, at 59,610 psi.
 
-{% include torque-wrench-figure.html file="11-improved-deformation.png" width=1572 height=517 title="Improved wrench total deformation" alt="Total deformation contour showing the largest displacement at the free end of the round handle." caption="The load point reaches 1.3964 in of total deformation, above the 1 in target." %}
+Here is the load-point deflection:
 
-<table class="tw-table">
-  <caption>Improved-design results at 600 in-lbf. Stress increases compare magnitudes with the nominal beam stress.</caption>
-  <thead><tr><th scope="col">Metric</th><th scope="col">Analytical</th><th scope="col">FEM</th><th scope="col">Increase</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Maximum tensile normal stress</th><td>+48.89 ksi</td><td>+59.610 ksi</td><td>+21.9%</td></tr>
-    <tr><th scope="row">Minimum compressive normal stress</th><td>−48.89 ksi</td><td>−64.358 ksi</td><td>+31.6%</td></tr>
-    <tr><th scope="row">Load-point deflection</th><td>1.314 in</td><td>1.3964 in</td><td>+6.3%</td></tr>
-  </tbody>
-</table>
-
-The 3D drive-to-handle transition still concentrates stress, even with the round handle. Compliance of the drive and the transition offers a plausible explanation for the additional displacement. At the rated torque, the FEM result corresponds to about 0.00233 in per in-lbf of structural deflection under the modeled loading. The indicator geometry and calibration would determine the sensitivity of a finished wrench.
-
-For an approximate fatigue check, I took 64.358 ksi, the largest absolute longitudinal normal stress, as the amplitude under fully reversed linear elastic loading. The lower-bound Granta estimate of 105 ksi at 100,000 cycles gives 105 / 64.358 ≈ 1.63, above the required 1.5. This is a single-component estimate. A full multiaxial fatigue assessment would use the local stress history and account for the component’s surface and geometry. The analytical passes apply to the nominal beam calculation. I would investigate the local FEM stresses further before making commercial strength or crack-growth claims.
+{% include torque-wrench-figure.html file="11-improved-deformation.png" width=1572 height=517 alt="Improved wrench total deformation contour with 1.3964 in at the load point." %}
 
 ### Weight, cost, and environmental considerations
 
-The wrench weighs 1.4394 lb. The cost in USD is at least $0.744/lb × 1.4394 lb = $1.07, depending on the total material needed per unit for manufacturing and the price per pound. Granta lists the material as recyclable, corrosion resistant, and having average machinability.
+The wrench weighs 1.4394 lb. The cost in USD is at least <math><mtext>$0.744/lb</mtext><mo>×</mo><mn>1.4394</mn><mtext> lb</mtext><mo>≈</mo><mtext>$1.07</mtext></math>, depending on the total material needed per unit for manufacturing and the price per pound. Granta lists the material as recyclable, corrosion resistant, and having average machinability.
 
 <section aria-labelledby="reflection" markdown="1">
 
@@ -226,6 +160,6 @@ Lifelong learning is essential as an engineer because whatever role an engineer 
 
 </section>
 
-<a href="{{ '/projects/' | relative_url }}" class="back-arrow"><i class="bi bi-arrow-left-circle-fill" aria-hidden="true"></i> Back to Projects</a>
+<a href="{{ '/projects/' | relative_url }}" class="back-arrow"><span class="bi bi-arrow-left-circle-fill" aria-hidden="true"></span> Back to Projects</a>
 
 </article>

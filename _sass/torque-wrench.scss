@@ -15,6 +15,14 @@ body:has(.torque-project) {
   margin-inline: auto;
 
   p { max-width: 78ch; }
+  p:has(> img:only-child) { max-width: none; }
+
+  img {
+    display: block;
+    max-width: min(100%, 650px);
+    height: auto;
+    margin: 1.25rem auto;
+  }
 
   h1 {
     margin: 0 0 1rem;
@@ -41,69 +49,7 @@ body:has(.torque-project) {
   font-size: 0.9rem;
 }
 
-.tw-figure {
-  width: 90%;
-  max-width: 650px;
-  margin: 1.35rem auto;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 0.7rem;
-  background: var(--surface);
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  figcaption {
-    padding: 0.65rem 0.85rem;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 0.89rem;
-    line-height: 1.45;
-  }
-
-  .tw-figure-title {
-    display: block;
-    margin-bottom: 0.12rem;
-    padding-right: 5rem;
-    color: var(--ink);
-  }
-
-  .tw-caption-only { padding-right: 5rem; }
-}
-
-.tw-figure-narrow { max-width: 560px; }
-
-.tw-figure-image {
-  position: relative;
-  display: block;
-  cursor: zoom-in;
-
-  &:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: -3px;
-  }
-}
-
-.tw-enlarge {
-  position: absolute;
-  right: 0.45rem;
-  top: calc(100% + 0.42rem);
-  padding: 0.17rem 0.48rem;
-  border: 1px solid var(--line);
-  border-radius: 0.35rem;
-  background: var(--surface);
-  color: var(--accent-dark);
-  font-size: 0.75rem;
-
-  .tw-figure-image:hover &,
-  .tw-figure-image:focus-visible & {
-    background: var(--accent-dark);
-    color: #fff;
-  }
-}
+.tw-material-images img { margin: 0.4rem auto; }
 
 .tw-calculations {
   margin-bottom: 1.2rem;
@@ -115,90 +61,7 @@ body:has(.torque-project) {
   }
 }
 
-.tw-equations {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  overflow: hidden;
-  margin: 1.2rem 0;
-  border: 1px solid var(--line);
-  border-radius: 0.7rem;
-  background: var(--line);
-
-  div {
-    padding: 0.85rem 1rem;
-    background: var(--surface);
-  }
-
-  div:only-child { grid-column: 1 / -1; }
-
-  dt {
-    margin-bottom: 0.45rem;
-    color: var(--accent-dark);
-    font-size: 0.88rem;
-    font-weight: 400;
-  }
-
-  dd {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.55rem 1.25rem;
-    min-height: 2.1rem;
-    margin: 0;
-  }
-
-  math { font-size: 1.13rem; }
-}
-
-.tw-table {
-  width: 100%;
-  margin: 1.2rem 0;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  font-size: 0.93rem;
-  line-height: 1.45;
-  font-variant-numeric: tabular-nums;
-
-  caption {
-    caption-side: top;
-    padding: 0 0 0.5rem;
-    color: var(--muted);
-    font-size: 0.88rem;
-  }
-
-  th, td {
-    padding: 0.65rem 0.8rem;
-    border-bottom: 1px solid var(--line);
-    vertical-align: top;
-    overflow-wrap: anywhere;
-  }
-
-  th { font-weight: 400; }
-
-  thead {
-    background: var(--accent-soft);
-    color: var(--accent-dark);
-  }
-}
-
-.tw-pass,
-.tw-fail {
-  display: block;
-  font-size: 0.78em;
-}
-
-.tw-pass { color: #216346; }
-.tw-fail { color: #9c3932; }
-
-@media (max-width: 700px) {
-  .tw-equations { grid-template-columns: minmax(0, 1fr); }
-}
-
 @media (max-width: 480px) {
   .torque-project h2 { margin-top: 2.15rem; }
   .tw-calculations math { font-size: clamp(0.875rem, 4vw, 1rem); }
-  .tw-table { font-size: 0.82rem; }
-  .tw-table th, .tw-table td { padding: 0.55rem 0.35rem; }
-  .tw-figure figcaption { font-size: 0.82rem; }
 }
