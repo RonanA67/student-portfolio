@@ -63,3 +63,5 @@ main.container-wide { max-width: 1120px; }
   .project-gallery { grid-template-columns: 1fr; }
   .inline-image, .inline-image-l, .inline-image-r { float: none; display: block; max-width: 100%; margin: 1rem 0; }
 }
+
+@import "torque-wrench";

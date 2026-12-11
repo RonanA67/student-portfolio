@@ -1,0 +1,8 @@
+{% assign figure_url = include.file | prepend: '/assets/images/torque-wrench/' | relative_url %}
+<figure class="tw-figure{% if include.narrow %} tw-figure-narrow{% endif %}">
+  <a class="tw-figure-image" href="{{ figure_url }}" target="_blank" rel="noopener" aria-label="Open {{ include.title | escape }} at full size in a new tab">
+    <img src="{{ figure_url }}" width="{{ include.width }}" height="{{ include.height }}" alt="{{ include.alt | escape }}" {% unless include.eager %}loading="lazy"{% endunless %} decoding="async">
+    <span class="tw-enlarge" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i> Full size</span>
+  </a>
+  <figcaption><strong>{{ include.title }}</strong> {{ include.caption }}</figcaption>
+</figure>
