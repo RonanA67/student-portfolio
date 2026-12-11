@@ -1,8 +1,25 @@
+body:has(.torque-project) {
+  font-family: "Times New Roman", Times, serif;
+
+  .navbar-brand, h1, h2, h3 {
+    font-family: inherit;
+    font-weight: 400;
+    letter-spacing: normal;
+  }
+
+  .nav-link, .back-arrow { font-weight: 400; }
+}
+
 .torque-project {
   max-width: 960px;
   margin-inline: auto;
 
   p { max-width: 78ch; }
+
+  h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+  }
 
   h2 {
     margin: 2.8rem 0 0.9rem;
@@ -18,81 +35,10 @@
   }
 }
 
-.tw-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1rem, 3vw, 2rem);
-  padding: clamp(1rem, 3.5vw, 2rem);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--accent);
-  border-radius: 1rem;
-  background: var(--surface);
-
-  h1 {
-    margin: 0 0 0.75rem;
-    font-size: clamp(2rem, 4.2vw, 3.15rem);
-    line-height: 1.08;
-  }
-
-  .tw-course {
-    margin: 0 0 0.6rem;
-    color: var(--accent-dark);
-    font-weight: 700;
-    font-size: 0.85rem;
-  }
-
-  .tw-scope {
-    margin-bottom: 0;
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-
-  .tw-figure {
-    width: 100%;
-    max-width: 335px;
-    margin: 0 auto;
-  }
-}
-
-.tw-highlights {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 1rem 0;
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
-  background: var(--surface);
-
-  div { padding: 0.7rem clamp(0.65rem, 2.5vw, 1.4rem); }
-  div + div { border-left: 1px solid var(--line); }
-
-  dt {
-    color: var(--muted);
-    font-size: 0.85rem;
-    line-height: 1.35;
-  }
-
-  dd {
-    margin: 0.2rem 0 0;
-    color: var(--accent-dark);
-    font-family: 'Space Grotesk', system-ui, sans-serif;
-    font-size: clamp(1.2rem, 3.3vw, 1.85rem);
-    font-weight: 700;
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
-  }
-
-  span { font-size: 0.65em; }
-}
-
-.tw-contents {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.2rem;
+.tw-course {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
   font-size: 0.9rem;
-  font-weight: 700;
-
-  a { padding: 0.35rem 0; }
 }
 
 .tw-figure {
@@ -118,7 +64,7 @@
     line-height: 1.45;
   }
 
-  strong {
+  .tw-figure-title {
     display: block;
     margin-bottom: 0.12rem;
     padding-right: 5rem;
@@ -149,7 +95,6 @@
   background: var(--surface);
   color: var(--accent-dark);
   font-size: 0.75rem;
-  font-weight: 700;
 
   .tw-figure-image:hover &,
   .tw-figure-image:focus-visible & {
@@ -179,6 +124,7 @@
     margin-bottom: 0.45rem;
     color: var(--accent-dark);
     font-size: 0.88rem;
+    font-weight: 400;
   }
 
   dd {
@@ -216,6 +162,8 @@
     overflow-wrap: anywhere;
   }
 
+  th { font-weight: 400; }
+
   thead {
     background: var(--accent-soft);
     color: var(--accent-dark);
@@ -226,22 +174,18 @@
 .tw-fail {
   display: block;
   font-size: 0.78em;
-  font-weight: 700;
 }
 
 .tw-pass { color: #216346; }
 .tw-fail { color: #9c3932; }
 
 @media (max-width: 700px) {
-  .tw-hero,
   .tw-equations { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 480px) {
   .torque-project h2 { margin-top: 2.15rem; }
-  .tw-contents { column-gap: 0.9rem; }
   .tw-table { font-size: 0.82rem; }
   .tw-table th, .tw-table td { padding: 0.55rem 0.35rem; }
   .tw-figure figcaption { font-size: 0.82rem; }
-  .tw-highlights dt { font-size: 0.75rem; }
 }
