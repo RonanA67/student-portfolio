@@ -55,10 +55,13 @@ body:has(.torque-project) {
   margin-bottom: 1.2rem;
   overflow-x: auto;
 
-  math {
-    width: max-content;
-    margin: 0.5rem 0;
+  > p {
+    display: flex;
+    max-width: none;
+    margin: 0 0 0.85rem;
   }
+
+  math { flex: none; }
 }
 
 @media (max-width: 480px) {

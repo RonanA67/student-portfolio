@@ -47,38 +47,38 @@ I treated the handle as a uniform Euler–Bernoulli cantilever with a lateral po
 These are the equations I used:
 
 <div class="tw-calculations">
-  <math display="block"><mi>F</mi><mo>=</mo><mfrac><mi>T</mi><mi>L</mi></mfrac></math>
-  <math display="block"><mi>M</mi><mo>=</mo><mi>F</mi><mi>L</mi><mo>=</mo><mi>T</mi></math>
-  <math display="block"><mi>A</mi><mo>=</mo><mi>b</mi><mi>h</mi></math>
-  <math display="block"><mi>I</mi><mo>=</mo><mfrac><mrow><mi>b</mi><msup><mi>h</mi><mn>3</mn></msup></mrow><mn>12</mn></mfrac></math>
-  <math display="block"><mi>c</mi><mo>=</mo><mfrac><mi>h</mi><mn>2</mn></mfrac></math>
-  <math display="block"><msub><mi>σ</mi><mtext>max</mtext></msub><mo>=</mo><mfrac><mrow><mi>M</mi><mi>c</mi></mrow><mi>I</mi></mfrac></math>
-  <math display="block"><mi>δ</mi><mo>=</mo><mfrac><mrow><mi>F</mi><msup><mi>L</mi><mn>3</mn></msup></mrow><mrow><mn>3</mn><mi>E</mi><mi>I</mi></mrow></mfrac></math>
-  <math display="block"><msub><mi>X</mi><mi>o</mi></msub><mo>=</mo><mfrac><msub><mi>S</mi><mtext>ref</mtext></msub><msub><mi>σ</mi><mtext>max</mtext></msub></mfrac></math>
-  <math display="block"><msub><mi>K</mi><mi>I</mi></msub><mo>=</mo><mi>Y</mi><msub><mi>σ</mi><mtext>max</mtext></msub><msqrt><mi>π</mi><mi>a</mi></msqrt></math>
-  <math display="block"><msub><mi>X</mi><mi>K</mi></msub><mo>=</mo><mfrac><msub><mi>K</mi><mtext>IC</mtext></msub><msub><mi>K</mi><mi>I</mi></msub></mfrac></math>
-  <math display="block"><msub><mi>σ</mi><mi>a</mi></msub><mo>=</mo><msub><mi>σ</mi><mtext>max</mtext></msub><mtext> (</mtext><mi>R</mi><mo>=</mo><mo>−</mo><mn>1</mn><mtext>)</mtext></math>
-  <math display="block"><msub><mi>X</mi><mi>S</mi></msub><mo>=</mo><mfrac><msub><mi>S</mi><mi>f</mi></msub><msub><mi>σ</mi><mi>a</mi></msub></mfrac></math>
-  <math display="block"><mi>W</mi><mo>=</mo><mi>ρ</mi><mi>A</mi><mi>L</mi></math>
-  <math display="block"><mi>C</mi><mo>=</mo><mi>W</mi><mi>p</mi></math>
+  <p><math display="block"><mi>F</mi><mo>=</mo><mfrac><mi>T</mi><mi>L</mi></mfrac></math></p>
+  <p><math display="block"><mi>M</mi><mo>=</mo><mi>F</mi><mi>L</mi><mo>=</mo><mi>T</mi></math></p>
+  <p><math display="block"><mi>A</mi><mo>=</mo><mi>b</mi><mi>h</mi></math></p>
+  <p><math display="block"><mi>I</mi><mo>=</mo><mfrac><mrow><mi>b</mi><msup><mi>h</mi><mn>3</mn></msup></mrow><mn>12</mn></mfrac></math></p>
+  <p><math display="block"><mi>c</mi><mo>=</mo><mfrac><mi>h</mi><mn>2</mn></mfrac></math></p>
+  <p><math display="block"><msub><mi>σ</mi><mtext>max</mtext></msub><mo>=</mo><mfrac><mrow><mi>M</mi><mi>c</mi></mrow><mi>I</mi></mfrac></math></p>
+  <p><math display="block"><mi>δ</mi><mo>=</mo><mfrac><mrow><mi>F</mi><msup><mi>L</mi><mn>3</mn></msup></mrow><mrow><mn>3</mn><mi>E</mi><mi>I</mi></mrow></mfrac></math></p>
+  <p><math display="block"><msub><mi>X</mi><mi>o</mi></msub><mo>=</mo><mfrac><msub><mi>S</mi><mtext>ref</mtext></msub><msub><mi>σ</mi><mtext>max</mtext></msub></mfrac></math></p>
+  <p><math display="block"><msub><mi>K</mi><mi>I</mi></msub><mo>=</mo><mi>Y</mi><msub><mi>σ</mi><mtext>max</mtext></msub><msqrt><mi>π</mi><mi>a</mi></msqrt></math></p>
+  <p><math display="block"><msub><mi>X</mi><mi>K</mi></msub><mo>=</mo><mfrac><msub><mi>K</mi><mtext>IC</mtext></msub><msub><mi>K</mi><mi>I</mi></msub></mfrac></math></p>
+  <p><math display="block"><msub><mi>σ</mi><mi>a</mi></msub><mo>=</mo><msub><mi>σ</mi><mtext>max</mtext></msub><mtext> (</mtext><mi>R</mi><mo>=</mo><mo>−</mo><mn>1</mn><mtext>)</mtext></math></p>
+  <p><math display="block"><msub><mi>X</mi><mi>S</mi></msub><mo>=</mo><mfrac><msub><mi>S</mi><mi>f</mi></msub><msub><mi>σ</mi><mi>a</mi></msub></mfrac></math></p>
+  <p><math display="block"><mi>W</mi><mo>=</mo><mi>ρ</mi><mi>A</mi><mi>L</mi></math></p>
+  <p><math display="block"><mi>C</mi><mo>=</mo><mi>W</mi><mi>p</mi></math></p>
 </div>
 
 ### Baseline calculations and results
 
 <div class="tw-calculations">
-  <math display="block"><mi>F</mi><mo>=</mo><mfrac><mn>600</mn><mn>16</mn></mfrac><mo>=</mo><mn>37.5</mn><mtext> lbf</mtext></math>
-  <math display="block"><mi>M</mi><mo>=</mo><mn>37.5</mn><mo>×</mo><mn>16</mn><mo>=</mo><mn>600</mn><mtext> in-lbf</mtext></math>
-  <math display="block"><mi>A</mi><mo>=</mo><mn>0.50</mn><mo>×</mo><mn>0.45</mn><mo>=</mo><mn>0.225</mn><mtext> in²</mtext></math>
-  <math display="block"><mi>I</mi><mo>=</mo><mfrac><mrow><mn>0.50</mn><mo>×</mo><msup><mn>0.45</mn><mn>3</mn></msup></mrow><mn>12</mn></mfrac><mo>=</mo><mn>0.003796875</mn><mtext> in⁴</mtext></math>
-  <math display="block"><mi>c</mi><mo>=</mo><mfrac><mn>0.45</mn><mn>2</mn></mfrac><mo>=</mo><mn>0.225</mn><mtext> in</mtext></math>
-  <math display="block"><msub><mi>σ</mi><mtext>max</mtext></msub><mo>=</mo><mfrac><mrow><mn>600</mn><mo>×</mo><mn>0.225</mn></mrow><mn>0.003796875</mn></mfrac><mo>≈</mo><mn>35,560</mn><mtext> psi</mtext></math>
-  <math display="block"><mi>δ</mi><mo>=</mo><mfrac><mrow><mn>37.5</mn><mo>×</mo><msup><mn>16</mn><mn>3</mn></msup></mrow><mrow><mn>3</mn><mo>×</mo><mn>32,000,000</mn><mo>×</mo><mn>0.003796875</mn></mrow></mfrac><mo>≈</mo><mn>0.421</mn><mtext> in</mtext></math>
-  <math display="block"><msub><mi>X</mi><mi>o</mi></msub><mo>=</mo><mfrac><mn>370</mn><mn>35.5556</mn></mfrac><mo>≈</mo><mn>10.406</mn></math>
-  <math display="block"><msub><mi>K</mi><mi>I</mi></msub><mo>=</mo><mn>1.12</mn><mo>×</mo><mn>35.5556</mn><msqrt><mi>π</mi><mo>×</mo><mn>0.04</mn></msqrt><mo>≈</mo><mn>14.1166</mn><mtext> ksi√in</mtext></math>
-  <math display="block"><msub><mi>X</mi><mi>K</mi></msub><mo>=</mo><mfrac><mn>15</mn><mn>14.1166</mn></mfrac><mo>≈</mo><mn>1.063</mn></math>
-  <math display="block"><msub><mi>X</mi><mi>S</mi></msub><mo>=</mo><mfrac><mn>150</mn><mn>35.5556</mn></mfrac><mo>≈</mo><mn>4.219</mn></math>
-  <math display="block"><mi>W</mi><mo>=</mo><mn>0.29</mn><mo>×</mo><mn>0.225</mn><mo>×</mo><mn>16</mn><mo>=</mo><mn>1.044</mn><mtext> lb</mtext></math>
-  <math display="block"><mi>C</mi><mo>=</mo><mn>1.044</mn><mo>×</mo><mn>6.00</mn><mo>≈</mo><mtext>$</mtext><mn>6.26</mn></math>
+  <p><math display="block"><mi>F</mi><mo>=</mo><mfrac><mn>600</mn><mn>16</mn></mfrac><mo>=</mo><mn>37.5</mn><mtext> lbf</mtext></math></p>
+  <p><math display="block"><mi>M</mi><mo>=</mo><mn>37.5</mn><mo>×</mo><mn>16</mn><mo>=</mo><mn>600</mn><mtext> in-lbf</mtext></math></p>
+  <p><math display="block"><mi>A</mi><mo>=</mo><mn>0.50</mn><mo>×</mo><mn>0.45</mn><mo>=</mo><mn>0.225</mn><mtext> in²</mtext></math></p>
+  <p><math display="block"><mi>I</mi><mo>=</mo><mfrac><mrow><mn>0.50</mn><mo>×</mo><msup><mn>0.45</mn><mn>3</mn></msup></mrow><mn>12</mn></mfrac><mo>=</mo><mn>0.003796875</mn><mtext> in⁴</mtext></math></p>
+  <p><math display="block"><mi>c</mi><mo>=</mo><mfrac><mn>0.45</mn><mn>2</mn></mfrac><mo>=</mo><mn>0.225</mn><mtext> in</mtext></math></p>
+  <p><math display="block"><msub><mi>σ</mi><mtext>max</mtext></msub><mo>=</mo><mfrac><mrow><mn>600</mn><mo>×</mo><mn>0.225</mn></mrow><mn>0.003796875</mn></mfrac><mo>≈</mo><mn>35,560</mn><mtext> psi</mtext></math></p>
+  <p><math display="block"><mi>δ</mi><mo>=</mo><mfrac><mrow><mn>37.5</mn><mo>×</mo><msup><mn>16</mn><mn>3</mn></msup></mrow><mrow><mn>3</mn><mo>×</mo><mn>32,000,000</mn><mo>×</mo><mn>0.003796875</mn></mrow></mfrac><mo>≈</mo><mn>0.421</mn><mtext> in</mtext></math></p>
+  <p><math display="block"><msub><mi>X</mi><mi>o</mi></msub><mo>=</mo><mfrac><mn>370</mn><mn>35.5556</mn></mfrac><mo>≈</mo><mn>10.406</mn></math></p>
+  <p><math display="block"><msub><mi>K</mi><mi>I</mi></msub><mo>=</mo><mn>1.12</mn><mo>×</mo><mn>35.5556</mn><msqrt><mi>π</mi><mo>×</mo><mn>0.04</mn></msqrt><mo>≈</mo><mn>14.1166</mn><mtext> ksi√in</mtext></math></p>
+  <p><math display="block"><msub><mi>X</mi><mi>K</mi></msub><mo>=</mo><mfrac><mn>15</mn><mn>14.1166</mn></mfrac><mo>≈</mo><mn>1.063</mn></math></p>
+  <p><math display="block"><msub><mi>X</mi><mi>S</mi></msub><mo>=</mo><mfrac><mn>150</mn><mn>35.5556</mn></mfrac><mo>≈</mo><mn>4.219</mn></math></p>
+  <p><math display="block"><mi>W</mi><mo>=</mo><mn>0.29</mn><mo>×</mo><mn>0.225</mn><mo>×</mo><mn>16</mn><mo>=</mo><mn>1.044</mn><mtext> lb</mtext></math></p>
+  <p><math display="block"><mi>C</mi><mo>=</mo><mn>1.044</mn><mo>×</mo><mn>6.00</mn><mo>≈</mo><mtext>$</mtext><mn>6.26</mn></math></p>
 </div>
 
 I used these equations in the backend of this GUI, which shows the same results.
