@@ -48,7 +48,11 @@
     font-size: 0.9rem;
   }
 
-  .tw-figure { margin: 0; }
+  .tw-figure {
+    width: 100%;
+    max-width: 335px;
+    margin: 0 auto;
+  }
 }
 
 .tw-highlights {
@@ -92,7 +96,9 @@
 }
 
 .tw-figure {
-  margin: 1.35rem 0;
+  width: 90%;
+  max-width: 650px;
+  margin: 1.35rem auto;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 0.7rem;
@@ -120,7 +126,7 @@
   }
 }
 
-.tw-figure-narrow { max-width: 720px; }
+.tw-figure-narrow { max-width: 560px; }
 
 .tw-figure-image {
   position: relative;
@@ -229,8 +235,6 @@
 @media (max-width: 700px) {
   .tw-hero,
   .tw-equations { grid-template-columns: minmax(0, 1fr); }
-
-  .tw-hero .tw-figure { max-width: 460px; }
 }
 
 @media (max-width: 480px) {
