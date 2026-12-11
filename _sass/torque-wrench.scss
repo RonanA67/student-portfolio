@@ -70,6 +70,8 @@ body:has(.torque-project) {
     padding-right: 5rem;
     color: var(--ink);
   }
+
+  .tw-caption-only { padding-right: 5rem; }
 }
 
 .tw-figure-narrow { max-width: 560px; }
@@ -100,6 +102,16 @@ body:has(.torque-project) {
   .tw-figure-image:focus-visible & {
     background: var(--accent-dark);
     color: #fff;
+  }
+}
+
+.tw-calculations {
+  margin-bottom: 1.2rem;
+  overflow-x: auto;
+
+  math {
+    width: max-content;
+    margin: 0.5rem 0;
   }
 }
 
@@ -185,6 +197,7 @@ body:has(.torque-project) {
 
 @media (max-width: 480px) {
   .torque-project h2 { margin-top: 2.15rem; }
+  .tw-calculations math { font-size: clamp(0.875rem, 4vw, 1rem); }
   .tw-table { font-size: 0.82rem; }
   .tw-table th, .tw-table td { padding: 0.55rem 0.35rem; }
   .tw-figure figcaption { font-size: 0.82rem; }

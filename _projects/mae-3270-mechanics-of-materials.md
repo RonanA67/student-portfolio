@@ -27,52 +27,59 @@ I chose a circular handle and iterated through different materials and dimension
 
 ### Analytical model
 
-The supplied M42 steel design uses a 16 in moment arm and a 0.45 in × 0.50 in rectangular handle. The 0.45 in side is the bending depth *h* and the 0.50 in side is the thickness *b*. I used the assignment inputs of 32 Mpsi for Young’s modulus, 0.29 for Poisson’s ratio, 370 ksi for the reference strength, 15 ksi√in for fracture toughness, 150 ksi for fatigue strength, 0.29 lb/in³ for density, and $6.00/lb for raw material.
-
 I treated the handle as a uniform Euler–Bernoulli cantilever with a lateral point load and an ideal clamp at the drive. The model assumes a constant cross section, a homogeneous and isotropic material, linear elasticity, and small deflections. It resolves nominal bending of the handle. Local stress concentrations, drive compliance, and the full three-dimensional geometry are captured separately by the FEM. I recorded Poisson’s ratio for the 3D model since the beam equations use Young’s modulus alone.
 
-<dl class="tw-equations">
-  <div>
-    <dt>Loading and rectangular section</dt>
-    <dd>
-      <math><mi>F</mi><mo>=</mo><mfrac><mi>T</mi><mi>L</mi></mfrac></math>
-      <math><mi>A</mi><mo>=</mo><mi>b</mi><mi>h</mi></math>
-      <math><mi>I</mi><mo>=</mo><mfrac><mrow><mi>b</mi><msup><mi>h</mi><mn>3</mn></msup></mrow><mn>12</mn></mfrac></math>
-      <math><mi>c</mi><mo>=</mo><mfrac><mi>h</mi><mn>2</mn></mfrac></math>
-    </dd>
-  </div>
-  <div>
-    <dt>Outer-fiber stress and tip deflection</dt>
-    <dd>
-      <math><msub><mi>σ</mi><mtext>max</mtext></msub><mo>=</mo><mfrac><mrow><mi>M</mi><mi>c</mi></mrow><mi>I</mi></mfrac></math>
-      <math><mi>δ</mi><mo>=</mo><mfrac><mrow><mi>F</mi><msup><mi>L</mi><mn>3</mn></msup></mrow><mrow><mn>3</mn><mi>E</mi><mi>I</mi></mrow></mfrac></math>
-    </dd>
-  </div>
-  <div>
-    <dt>Strength, crack growth, and fatigue</dt>
-    <dd>
-      <math><msub><mi>X</mi><mi>o</mi></msub><mo>=</mo><mfrac><msub><mi>S</mi><mtext>ref</mtext></msub><msub><mi>σ</mi><mtext>max</mtext></msub></mfrac></math>
-      <math><msub><mi>K</mi><mi>I</mi></msub><mo>=</mo><mi>Y</mi><msub><mi>σ</mi><mtext>max</mtext></msub><msqrt><mi>π</mi><mi>a</mi></msqrt></math>
-      <math><msub><mi>X</mi><mi>K</mi></msub><mo>=</mo><mfrac><msub><mi>K</mi><mtext>IC</mtext></msub><msub><mi>K</mi><mi>I</mi></msub></mfrac></math>
-      <math><msub><mi>X</mi><mi>S</mi></msub><mo>=</mo><mfrac><msub><mi>S</mi><mi>f</mi></msub><msub><mi>σ</mi><mi>a</mi></msub></mfrac></math>
-    </dd>
-  </div>
-  <div>
-    <dt>Handle weight and raw material cost</dt>
-    <dd>
-      <math><mi>W</mi><mo>=</mo><mi>ρ</mi><mi>A</mi><mi>L</mi></math>
-      <math><mi>C</mi><mo>=</mo><mi>W</mi><mi>p</mi></math>
-    </dd>
-  </div>
-</dl>
+- Baseline material: M42 steel.
+- Moment arm *L*: 16 in.
+- Rectangular handle: 0.45 in bending depth *h* and 0.50 in thickness *b*.
+- Rated torque *T*: 600 in-lbf.
+- Young’s modulus *E*: 32 Mpsi.
+- Poisson’s ratio *ν*: 0.29.
+- Reference strength *S*<sub>ref</sub>: 370 ksi.
+- Fracture toughness *K*<sub>IC</sub>: 15 ksi√in.
+- Fatigue strength *S*<sub>f</sub>: 150 ksi at 100,000 cycles and *R* = −1.
+- Crack depth *a*: 0.04 in with an approximate edge-crack factor *Y* of 1.12.
+- Density *ρ*: 0.29 lb/in³.
+- Material price *p*: $6.00/lb.
 
-Here *T* is the rated torque, *F* is the lateral load, *L* is the moment arm, and *M* = *FL* = *T* is the peak beam moment. *A* is the cross-sectional area, *I* is its second moment of area, *c* is the distance to the outer fiber, and *E* is Young’s modulus. The strength input *S*<sub>ref</sub> is yield strength for a ductile material or ultimate strength for a brittle material.
+These are the equations I used:
 
-I used the approximate edge-crack factor *Y* = 1.12 and a crack depth *a* = 0.04 in. Under fully reversed loading, the nominal stress amplitude *σ*<sub>a</sub> equals the maximum nominal bending stress in magnitude. *S*<sub>f</sub> is the fatigue strength at the specified life, *ρ* is density in lb/in³, and *p* is price per pound.
+<div class="tw-calculations">
+  <math display="block"><mi>F</mi><mo>=</mo><mfrac><mi>T</mi><mi>L</mi></mfrac></math>
+  <math display="block"><mi>M</mi><mo>=</mo><mi>F</mi><mi>L</mi><mo>=</mo><mi>T</mi></math>
+  <math display="block"><mi>A</mi><mo>=</mo><mi>b</mi><mi>h</mi></math>
+  <math display="block"><mi>I</mi><mo>=</mo><mfrac><mrow><mi>b</mi><msup><mi>h</mi><mn>3</mn></msup></mrow><mn>12</mn></mfrac></math>
+  <math display="block"><mi>c</mi><mo>=</mo><mfrac><mi>h</mi><mn>2</mn></mfrac></math>
+  <math display="block"><msub><mi>σ</mi><mtext>max</mtext></msub><mo>=</mo><mfrac><mrow><mi>M</mi><mi>c</mi></mrow><mi>I</mi></mfrac></math>
+  <math display="block"><mi>δ</mi><mo>=</mo><mfrac><mrow><mi>F</mi><msup><mi>L</mi><mn>3</mn></msup></mrow><mrow><mn>3</mn><mi>E</mi><mi>I</mi></mrow></mfrac></math>
+  <math display="block"><msub><mi>X</mi><mi>o</mi></msub><mo>=</mo><mfrac><msub><mi>S</mi><mtext>ref</mtext></msub><msub><mi>σ</mi><mtext>max</mtext></msub></mfrac></math>
+  <math display="block"><msub><mi>K</mi><mi>I</mi></msub><mo>=</mo><mi>Y</mi><msub><mi>σ</mi><mtext>max</mtext></msub><msqrt><mi>π</mi><mi>a</mi></msqrt></math>
+  <math display="block"><msub><mi>X</mi><mi>K</mi></msub><mo>=</mo><mfrac><msub><mi>K</mi><mtext>IC</mtext></msub><msub><mi>K</mi><mi>I</mi></msub></mfrac></math>
+  <math display="block"><msub><mi>σ</mi><mi>a</mi></msub><mo>=</mo><msub><mi>σ</mi><mtext>max</mtext></msub><mtext> (</mtext><mi>R</mi><mo>=</mo><mo>−</mo><mn>1</mn><mtext>)</mtext></math>
+  <math display="block"><msub><mi>X</mi><mi>S</mi></msub><mo>=</mo><mfrac><msub><mi>S</mi><mi>f</mi></msub><msub><mi>σ</mi><mi>a</mi></msub></mfrac></math>
+  <math display="block"><mi>W</mi><mo>=</mo><mi>ρ</mi><mi>A</mi><mi>L</mi></math>
+  <math display="block"><mi>C</mi><mo>=</mo><mi>W</mi><mi>p</mi></math>
+</div>
 
-For the baseline, the rectangular section gives *I* = 0.003797 in⁴ and *c* = 0.225 in. Using *M* = 600 in-lbf in the bending equation gives 35,560 psi maximum nominal normal stress. Using *F* = 600/16 = 37.5 lbf in the deflection equation gives 0.421 in at the load point. The strength, crack growth, and fatigue safety factors were 10.406, 1.063, and 4.219, respectively. The modeled handle weighed 1.044 lb and used $6.26 of material. The baseline met the strength and fatigue thresholds but fell short on deflection and crack growth.
+### Baseline calculations and results
 
-{% include torque-wrench-figure.html file="02-baseline-matlab.png" width=1920 height=1009 title="Baseline MATLAB calculations" alt="MATLAB application showing the baseline inputs, deflected beam, and two failed requirements." caption="The 16 in M42 handle fails the deflection and crack growth checks." %}
+<div class="tw-calculations">
+  <math display="block"><mi>F</mi><mo>=</mo><mfrac><mn>600</mn><mn>16</mn></mfrac><mo>=</mo><mn>37.5</mn><mtext> lbf</mtext></math>
+  <math display="block"><mi>M</mi><mo>=</mo><mn>37.5</mn><mo>×</mo><mn>16</mn><mo>=</mo><mn>600</mn><mtext> in-lbf</mtext></math>
+  <math display="block"><mi>A</mi><mo>=</mo><mn>0.50</mn><mo>×</mo><mn>0.45</mn><mo>=</mo><mn>0.225</mn><mtext> in²</mtext></math>
+  <math display="block"><mi>I</mi><mo>=</mo><mfrac><mrow><mn>0.50</mn><mo>×</mo><msup><mn>0.45</mn><mn>3</mn></msup></mrow><mn>12</mn></mfrac><mo>=</mo><mn>0.003796875</mn><mtext> in⁴</mtext></math>
+  <math display="block"><mi>c</mi><mo>=</mo><mfrac><mn>0.45</mn><mn>2</mn></mfrac><mo>=</mo><mn>0.225</mn><mtext> in</mtext></math>
+  <math display="block"><msub><mi>σ</mi><mtext>max</mtext></msub><mo>=</mo><mfrac><mrow><mn>600</mn><mo>×</mo><mn>0.225</mn></mrow><mn>0.003796875</mn></mfrac><mo>≈</mo><mn>35,560</mn><mtext> psi</mtext></math>
+  <math display="block"><mi>δ</mi><mo>=</mo><mfrac><mrow><mn>37.5</mn><mo>×</mo><msup><mn>16</mn><mn>3</mn></msup></mrow><mrow><mn>3</mn><mo>×</mo><mn>32,000,000</mn><mo>×</mo><mn>0.003796875</mn></mrow></mfrac><mo>≈</mo><mn>0.421</mn><mtext> in</mtext></math>
+  <math display="block"><msub><mi>X</mi><mi>o</mi></msub><mo>=</mo><mfrac><mn>370</mn><mn>35.5556</mn></mfrac><mo>≈</mo><mn>10.406</mn></math>
+  <math display="block"><msub><mi>K</mi><mi>I</mi></msub><mo>=</mo><mn>1.12</mn><mo>×</mo><mn>35.5556</mn><msqrt><mi>π</mi><mo>×</mo><mn>0.04</mn></msqrt><mo>≈</mo><mn>14.1166</mn><mtext> ksi√in</mtext></math>
+  <math display="block"><msub><mi>X</mi><mi>K</mi></msub><mo>=</mo><mfrac><mn>15</mn><mn>14.1166</mn></mfrac><mo>≈</mo><mn>1.063</mn></math>
+  <math display="block"><msub><mi>X</mi><mi>S</mi></msub><mo>=</mo><mfrac><mn>150</mn><mn>35.5556</mn></mfrac><mo>≈</mo><mn>4.219</mn></math>
+  <math display="block"><mi>W</mi><mo>=</mo><mn>0.29</mn><mo>×</mo><mn>0.225</mn><mo>×</mo><mn>16</mn><mo>=</mo><mn>1.044</mn><mtext> lb</mtext></math>
+  <math display="block"><mi>C</mi><mo>=</mo><mn>1.044</mn><mo>×</mo><mn>6.00</mn><mo>≈</mo><mtext>$</mtext><mn>6.26</mn></math>
+</div>
+
+{% include torque-wrench-figure.html file="02-baseline-matlab.png" width=1920 height=1009 title="Baseline MATLAB calculations" caption_only=true alt="MATLAB application showing the baseline inputs, deflected beam, and two failed requirements." caption="I used these equations in the backend of this GUI, which shows the same results." %}
 
 ### Baseline finite element model
 

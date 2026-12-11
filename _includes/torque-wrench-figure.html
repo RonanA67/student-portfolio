@@ -4,5 +4,5 @@
     <img src="{{ figure_url }}" width="{{ include.width }}" height="{{ include.height }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
     <span class="tw-enlarge" aria-hidden="true"><i class="bi bi-arrows-angle-expand"></i> Full size</span>
   </a>
-  <figcaption><span class="tw-figure-title">{{ include.title }}</span> {{ include.caption }}</figcaption>
+  <figcaption{% if include.caption_only %} class="tw-caption-only"{% endif %}>{% unless include.caption_only %}<span class="tw-figure-title">{{ include.title }}</span> {% endunless %}{{ include.caption }}</figcaption>
 </figure>
