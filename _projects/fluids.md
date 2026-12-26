@@ -1,9 +1,8 @@
 ---
 layout: project
-title: "Chainsaw Teardown: Fluid Mechanics"
+title: "Fluid Mechanical analysis of a chainsaw"
 description: A four-person study of airflow and fuel metering in a chainsaw carburetor.
-technologies: [Mechanical teardown, Fluid mechanics, Navier–Stokes equations]
-icon: bi-wind
+thumbnail: /assets/images/chainsaw-carburetor-thumbnail.jpg
 ---
 
 [Dissection video](https://youtu.be/yjg3w1VkN18)

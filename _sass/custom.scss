@@ -167,6 +167,11 @@ footer {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
+.gallery-item .gallery-thumbnail {
+  object-fit: contain;
+  background-color: #fff;
+}
+
 .gallery-item p {
   margin: 13px 0;
   font-size: .9rem;

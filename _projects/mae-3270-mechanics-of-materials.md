@@ -3,7 +3,7 @@ layout: default
 title: "MAE 3270 | Beam Torque Wrench Design"
 description: "A Cornell mechanics of materials project using MATLAB, Fusion 360, and ANSYS to design a 600 in-lbf beam torque wrench."
 wide_content: true
-icon: bi-wrench-adjustable
+thumbnail: /assets/images/torque-wrench/05-improved-cad-drawing.png
 ---
 
 <article class="torque-project" markdown="1">
