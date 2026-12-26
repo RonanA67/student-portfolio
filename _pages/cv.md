@@ -3,72 +3,48 @@ layout: default
 title: Ronan Alo - Curriculum Vitae
 permalink: /cv/
 ---
+
 ## Curriculum Vitae
 
-[Download my CV]({{ "/assets/Ronan-Andrew Alo Resume.pdf" | relative_url }}) in PDF format.
+[Download my CV (PDF)]({{ "/assets/Ronan-Andrew Alo Resume.pdf" | relative_url | replace: " ", "%20" }})
 
+**Email:** [ronan.andrew2@gmail.com](mailto:ronan.andrew2@gmail.com) | **Phone:** [+1 (732) 582-9657](tel:+17325829657)
 
-**Email:** [rma262@cornell.edu](mailto:netID@cornell.edu) | | | **Phone:** +732 582 9657
+### Objective
 
----
+Aspiring robotics engineer with a foundation in mechanical engineering. Passionate about autonomous, cooperative drones and eager to gain the skillset to run my own robotics company!
 
-#### Objective
-Aspiring engineering student with a strong foundation in.... Passionate about ... and eager to apply my knowledge in real-world applications.
+### Education
 
----
+**Cornell University**, Sibley School of Mechanical and Aerospace Engineering, Ithaca, NY
 
-#### Education
-- **Cornell University**  
-  *Bachelor of Science in Mechanical and Aerospace Engineering*  
-  GPA: 3.8/4.0 | Graduation: Month, Year
+B.S. in Mechanical Engineering, minor in Robotics | Expected May 2028
 
-- **[High School Name]**  
-  *High School Diploma*  
-  Graduation: [Month, Year]
+### Projects
 
----
+- **Multi-UAV Autonomy — Undergraduate Research** (September 2026–Present): Developing and testing decentralized autonomy software for a cooperative drone swarm designed to harvest fruit from tall trees. The work covers collision avoidance between drones, pathfinding, and allocation of apples among drones.
+- **Dual Flight Controller Drone** (February–May 2026): Built a working prototype with three other undergraduates and a faculty advisor. The drone could switch between an off-the-shelf controller and an experimental one midflight, providing a fallback during testing.
+- **Pac-Man in Java** (May 2025): Built randomized hills that affect character speed and implemented a variant of Dijkstra’s shortest-path algorithm using a decrease-key priority queue.
+- **Car Exhaust Filtration Device** (April 2023–June 2024): Designed, built, and tested a removable tailpipe filter prototype intended to supplement the catalytic converter during cold starts.
 
-#### Skills
-- **Software:** Autodesk Fusion 360, SolidWorks, ANSYS  
-- **Programming:** Python, MATLAB  
-- **Tools:** 3D Printing, Laser Cutting  
+### Work Experience
 
----
+**Manufacturing Engineering / Technician Intern, Modovolo** | June–August 2026
 
-#### Projects
-- **[Project Title]**:  
-  *[Short Description]*  
-  - Key Achievement 1  
-  - Key Achievement 2  
+- Built wire harnesses and circuit boxes, assembled and tuned Lift drones using Mission Planner, and wrote assembly procedures. Reduced average assembly and configuration time from 54 to 28 minutes.
+- Tested Lift configurations and flight controller mounts to isolate sources of vibration, and developed a bill of materials for an FPV drone.
+- Supported field demonstrations and operations with on-site repairs and configuration changes for different payloads.
 
-- **[Project Title]**:  
-  *[Short Description]*  
-  - Key Achievement 1  
-  - Key Achievement 2  
+**Gym / Supply Room Staff, Cornell University** | September 2025–Present
 
----
+### Skills
 
-#### Work Experience
-- **[Company Name] - Intern**  
-  [Month, Year] - [Month, Year]  
-  - Responsibility 1  
-  - Responsibility 2  
+- **CAD and fabrication:** Fusion 360 (7+ years), design for assembly and additive manufacturing, 3D printing and slicing, wire management, soldering
+- **Programming and robotics:** MATLAB, Python, Java, ROS
+- **Flight systems:** ArduPilot, Mission Planner, QGroundControl
+- **Technical documentation:** Technical reports and bills of materials
 
----
+### Activities and Volunteer Service
 
-#### Achievements & Certifications
-- [Certification Name], [Issuing Organization], [Year]  
-- [Achievement Name], [Competition/Event], [Year]  
-
----
-
-#### Extracurricular Activities
-- Member of [Club/Organization Name]  
-- Volunteer for [Event/Organization Name]  
-
----
-
-#### References
-Available upon request.
-
----
+- **Mechanical Sub-Team, Cornell University Physical Intelligence** | November 2025–Present
+- **Volunteer and Member, Circle K** | September 2024–Present
